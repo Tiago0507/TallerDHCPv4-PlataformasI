@@ -920,13 +920,13 @@ En el cliente se aprecia que obtiene la dirección IP `192.168.10.101`, la cual 
 
 La siguiente tabla resume las principales diferencias observadas entre el montaje realizado con un switch de capa 3 y el montaje implementado con un router, tanto en la configuración aplicada como en las capturas de Wireshark:
 
-| Aspecto                         | Montaje con Switch Capa 3                                    | Montaje con Router                                             |
+| **Aspecto**                         | **Montaje con Switch Capa 3**                                    | **Montaje con Router**                                             |
 |---------------------------------|---------------------------------------------------------------|----------------------------------------------------------------|
 | Dispositivo que actúa como Relay | Switch Catalyst 3650 con IP en VLAN 10 y VLAN 20              | Router ISR4321 con interfaces Gi0/0/0 y Gi0/0/1                |
 | Configuración del Relay          | `ip helper-address 10.0.0.2` en la interfaz VLAN 10           | `ip helper-address 10.0.0.2` en la interfaz Gi0/0/1            |
 | Gateway para clientes            | 192.168.10.1 (interfaz VLAN 10 del switch)                    | 192.168.10.1 (interfaz Gi0/0/1 del router)                     |
 | Red de interconexión             | VLAN 20 (10.0.0.1/30 en el switch)                            | Gi0/0/0 (10.0.0.1/30 en el router)                             |
-| Captura en el servidor (Wireshark)| El servidor recibe paquetes con origen **10.0.0.1** y campo `giaddr` = 192.168.10.1 | El servidor recibe paquetes unicast con origen **10.0.0.1** y `giaddr` = 192.168.10.1 |
+| Captura en el servidor (Wireshark)| El servidor recibe paquetes con origen 10.0.0.1 y campo `giaddr` = 192.168.10.1 | El servidor recibe paquetes unicast con origen 10.0.0.1 y `giaddr` = 192.168.10.1 |
 | Captura en el cliente (Wireshark)| Paquetes de oferta y ACK se observan con origen 192.168.10.1 (IP del switch en VLAN 10) | Paquetes de oferta y ACK se observan con origen 192.168.10.1 (IP del router en la red de clientes) |
 | Número de clientes probados      | Dos clientes reciben direcciones consecutivas (192.168.10.100 y 192.168.10.101) | Un único cliente recibe dirección dentro del rango (192.168.10.101) |
 | Diferencia principal observada   | El switch enruta internamente entre VLANs y reenvía las solicitudes al servidor. | El router cumple el mismo rol pero mediante interfaces físicas, sin VLANs. |
